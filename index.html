@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aswin Das T | Profile</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color-scheme: light; }
+    body:has(#theme:checked) { color-scheme: dark; }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0;
+      margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
+    .page {
+      --bg: #f5f3ef; --card: #fff; --text: #242424; --muted: #626262;
+      --line: #e2e0dc; --surface: #f5f4f2; --accent: #303030;
+      --button-text: #fff; --badge: #edf7ee; --badge-text: #28613a;
+      min-height: 100vh; background: var(--bg); color: var(--text);
+      display: grid; place-items: center; padding: 32px 16px;
+    }
+    #theme:checked + .page {
+      --bg: #191a1c; --card: #252629; --text: #f1f1f1; --muted: #b9b9bc;
+      --line: #424348; --surface: #303135; --accent: #e8e8e8;
+      --button-text: #222; --badge: #24392b; --badge-text: #a6dfb4;
+    }
+    .card {
+      width: min(100%, 520px); background: var(--card); border: 1px solid var(--line);
+      border-radius: 24px; padding: 28px; box-shadow: 0 12px 36px #0000000d;
+    }
+    .toolbar { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+    .theme-label, .skill {
+      cursor: pointer; border: 1px solid var(--line); background: var(--surface);
+      color: var(--text); border-radius: 999px; padding: 8px 14px; font-size: .9rem;
+    }
+    .theme-label { display: inline-flex; align-items: center; gap: 8px; }
+    .track { width: 32px; height: 18px; border-radius: 20px; background: #888; padding: 3px; }
+    .track::after { content: ''; display: block; width: 12px; height: 12px; border-radius: 50%; background: white; }
+    #theme:checked + .page .track::after { transform: translateX(14px); }
+    .profile { text-align: center; }
+    .photo { display: block; margin: 0 auto; width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 3px solid var(--line); }
+    h1 { font-size: clamp(1.6rem, 6vw, 2.2rem); margin: 12px 0 2px; letter-spacing: -.035em; }
+    .role { color: var(--muted); margin: 0 0 14px; }
+    .badge { display: inline-flex; align-items: center; gap: 7px; background: var(--badge); color: var(--badge-text); padding: 6px 12px; border-radius: 999px; font-size: .82rem; font-weight: 600; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #32a352; }
+    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
+    a { color: var(--text); text-underline-offset: 3px; }
+    .email { background: var(--accent); color: var(--button-text); text-decoration: none; border-radius: 12px; padding: 10px 20px; font-weight: 600; }
+    .social { align-self: center; font-size: .95rem; }
+    .skills { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 20px; }
+    h2 { font-size: 1.15rem; margin: 0 0 4px; }
+    .hint { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
+    .skill-item { margin-top: 8px; }
+    .skill {
+      display: block; cursor: pointer; border: 1px solid var(--line);
+      background: var(--surface); color: var(--text); border-radius: 12px;
+      padding: 12px 14px; font-size: .9rem; font-weight: 600;
+    }
+    .detail { display: none; margin-top: 8px; border: 1px solid var(--line); background: var(--surface); padding: 16px; border-radius: 12px; }
+    .detail strong { display: block; margin-bottom: 4px; }
+    .detail p { margin: 0; color: var(--muted); }
+    .skill-item input:checked + .skill { background: var(--accent); color: var(--button-text); border-color: var(--accent); }
+    .skill-item input:checked + .skill + .detail { display: block; }
+    .skill-item input:focus-visible + .skill,
+    body:has(#theme:focus-visible) .theme-label,
+    a:focus-visible { outline: 3px solid #648acb; outline-offset: 3px; }
+    @media (max-width: 420px) { .card { padding: 20px; border-radius: 18px; } .page { padding: 16px 10px; } }
+  </style>
+</head>
+<body>
+  <input class="visually-hidden" type="checkbox" id="theme" aria-label="Dark mode">
+  <main class="page">
+    <article class="card">
+      <div class="toolbar"><label class="theme-label" for="theme">Dark mode <span class="track" aria-hidden="true"></span></label></div>
+      <header class="profile">
+        <img class="photo" src="aswinprofile.jpeg" alt="Aswin Das T" width="112" height="112">
+        <h1>ASWIN DAS T</h1>
+        <p class="role">Full Stack Developer</p>
+        <span class="badge"><span class="dot" aria-hidden="true"></span>Available for opportunities</span>
+        <nav class="links" aria-label="Contact links">
+          <a class="email" href="mailto:aswinrono34@gmail.com">Email Me</a>
+          <a class="social" href="https://github.com/aswindast">GitHub</a>
+          <a class="social" href="https://www.linkedin.com/in/aswindast34/">LinkedIn</a>
+        </nav>
+      </header>
+      <section class="skills" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Skills</h2>
+        <p class="hint">Select a skill to see an example of my work.</p>
+        <div class="skill-item">
+          <input class="visually-hidden" type="radio" name="skill" id="skill-one" checked>
+          <label class="skill" for="skill-one">JavaScript</label>
+          <div class="detail"><strong>Berry Project</strong><p>Admin dashboard with role-based access.</p></div>
+        </div>
+        <div class="skill-item">
+          <input class="visually-hidden" type="radio" name="skill" id="skill-two">
+          <label class="skill" for="skill-two">React</label>
+          <div class="detail"><strong>React</strong><p>Responsive UI with reusable components.</p></div>
+        </div>
+        <div class="skill-item">
+          <input class="visually-hidden" type="radio" name="skill" id="skill-three">
+          <label class="skill" for="skill-three">Node.js</label>
+          <div class="detail"><strong>Node.js</strong><p>API and authentication.</p></div>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
+
+
+
+
